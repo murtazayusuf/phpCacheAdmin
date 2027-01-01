@@ -13,18 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     services:
       kividb:
-        image: ${{ matrix.tag }}
+        image: kividb/kividb:v1.3.3-full
         ports:
-          - ${{ matrix.p }}
+          - 6379:6380
 
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
-        include:
-          - { php: '8.2', tag: 'redis:latest', p: '6379:6379' }
-          - { php: '8.2', tag: 'kividb/kividb:v1.3.3-full', p: '6379:6380' }
+        php: [ '8.2', '8.6' ]
+        stability: [ prefer-stable ]
 
-    name: PHP ${{ matrix.php }} (${{ matrix.tag }})
+    name: PHP ${{ matrix.php }} (KiviDB)
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
